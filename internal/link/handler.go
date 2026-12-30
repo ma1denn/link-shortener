@@ -16,5 +16,12 @@ func Create(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Invalid JSON", http.StatusBadRequest)
 		return
 	}
-	fmt.Fprintln(w, req.URL)
+
+	code, err := generateCode()
+	if err != nil {
+		http.Error(w, "Failed to generate code", http.StatusInternalServerError)
+		return
+	}
+
+	fmt.Fprintln(w, code)
 }
