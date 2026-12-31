@@ -13,10 +13,15 @@ func NewMemoryRepository() *MemoryRepository {
 	links := make(map[string]string)
 	return &MemoryRepository{links: links}
 }
-func (m *MemoryRepository) Save(code, url string) {
+func (m *MemoryRepository) Save(code, url string) bool {
 	m.mu.Lock()
 	defer m.mu.Unlock()
+	if _, ok := m.links[code]; ok {
+		m.links[code] = url
+		return false
+	}
 	m.links[code] = url
+	return true
 }
 func (m *MemoryRepository) Get(code string) (string, bool) {
 	m.mu.RLock()
