@@ -17,7 +17,6 @@ func (m *MemoryRepository) Save(code, url string) bool {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	if _, ok := m.links[code]; ok {
-		m.links[code] = url
 		return false
 	}
 	m.links[code] = url

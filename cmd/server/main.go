@@ -14,7 +14,10 @@ func main() {
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintln(w, "OK")
 	})
+	repo := link.NewMemoryRepository()
+	service := link.NewService(repo)
+	handler := link.NewHandler(service)
 
-	mux.HandleFunc("POST /api/links", link.Create)
+	mux.HandleFunc("POST /api/links", handler.Create)
 	log.Fatal(http.ListenAndServe("127.0.0.1:8080", mux))
 }

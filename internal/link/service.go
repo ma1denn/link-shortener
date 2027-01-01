@@ -36,3 +36,7 @@ func (s *Service) Create(url string) (string, error) {
 	}
 	return "", errors.New("failed to generate unique code")
 }
+
+func (s *Service) Resolve(code string) (string, bool) {
+	return s.repo.Get(code)
+}
