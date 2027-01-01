@@ -31,3 +31,14 @@ func (h *Handler) Create(w http.ResponseWriter, r *http.Request) {
 	}
 	fmt.Fprintln(w, code)
 }
+
+func (h *Handler) Redirect(w http.ResponseWriter, r *http.Request) {
+	code := r.PathValue("code")
+	url, ok := h.service.Resolve(code)
+	if !ok {
+		http.NotFound(w, r)
+		return
+	}
+	http.Redirect(w, r, url, http.StatusFound)
+
+}

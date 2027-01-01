@@ -18,6 +18,9 @@ func main() {
 	service := link.NewService(repo)
 	handler := link.NewHandler(service)
 
+	mux.HandleFunc("GET /{code}", handler.Redirect)
+
 	mux.HandleFunc("POST /api/links", handler.Create)
 	log.Fatal(http.ListenAndServe("127.0.0.1:8080", mux))
+
 }
